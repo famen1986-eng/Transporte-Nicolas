@@ -1,0 +1,23 @@
+# Transporte Nicolas — primera versión
+
+## Qué incluye
+- Aplicación web adaptable a celular.
+- Agenda de viajes, encomiendas, pedidos y comisiones.
+- Estados de trabajo y de cobro.
+- Resumen de importes.
+- Exportación de respaldo JSON y CSV; restauración desde JSON.
+- Preparación básica para instalar como acceso directo/PWA.
+
+## Importante sobre los datos
+Esta versión inicial guarda los registros localmente en el navegador del dispositivo. **Todavía no sincroniza con Google Sheets ni tiene una base de datos en la nube.** Exportá una copia JSON con frecuencia y probá la restauración antes de cargar información importante.
+
+## Publicar en Render (Static Site)
+1. Descomprimí este ZIP en tu computadora.
+2. Subí los tres archivos (`index.html`, `manifest.webmanifest`, `sw.js`) a un repositorio nuevo de GitHub.
+3. En Render elegí **New + → Static Site** y conectá ese repositorio.
+4. Build Command: dejar vacío. Publish Directory: `.` (raíz).
+5. Creá el sitio. Render te dará una dirección `onrender.com`.
+6. Abrí esa dirección en Chrome desde el Android. Menú ⋮ → **Agregar a pantalla principal** o **Instalar aplicación**.
+
+## Google Sheets
+La conexión automática se hará en una segunda etapa. Para eso necesitaremos habilitar el acceso a Google Sheets y definir una forma segura de autenticar y guardar los datos. No publiques claves ni contraseñas en el código ni las compartas por el chat.

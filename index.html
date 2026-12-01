@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Transporte Nicolas</title>
+<style>
+:root{--navy:#102b46;--blue:#1e5a83;--gold:#d6ad55;--bg:#f3f6f9;--ink:#182635;--muted:#687786;--line:#e1e7ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),#1b5278);color:white;padding:22px 18px 18px;border-bottom:4px solid var(--gold)}
+.brand{font-weight:800;font-size:23px;letter-spacing:.2px}.sub{color:#d7e4ee;font-size:13px;margin-top:3px}
+main{max-width:850px;margin:auto;padding:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 15px}
+.tab{border:1px solid var(--line);border-radius:12px;background:white;padding:10px 4px;font-weight:650;color:var(--navy);font-size:12px}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:14px;box-shadow:0 3px 12px #102b4608}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}h3{font-size:15px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #cfd9e2;border-radius:10px;padding:11px;background:white;font:inherit;color:var(--ink);min-width:0}
+textarea{min-height:66px;resize:vertical}
+.full{grid-column:1/-1}
+button{border:0;border-radius:11px;padding:12px 14px;font:700 14px system-ui;cursor:pointer}
+.primary{background:var(--navy);color:white;width:100%;margin-top:12px}.secondary{background:#eaf0f5;color:var(--navy)}.danger{background:#fff0ef;color:#9e3028}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{background:#f4f7fa;border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:20px;color:var(--navy)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters select{width:auto;flex:1}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px}
+.itemtop{display:flex;justify-content:space-between;gap:10px}.item strong{color:var(--navy)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf2f6;color:#425466}
+.pill.ok{background:#e6f5ec;color:#17683b}.pill.warn{background:#fff4dc;color:#815900}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.actions button{padding:8px 10px;font-size:12px}
+.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.empty{text-align:center;padding:24px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.cards{grid-template-columns:repeat(3,1fr)}.metric strong{font-size:17px}.tab{font-size:11px;padding:10px 2px}}
+</style>
+</head>
+<body>
+<header><div class="brand">TRANSPORTE NICOLAS</div><div class="sub">Agenda · Pedidos · Comisiones · Cobros</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="inicio">Inicio</button><button class="tab" data-tab="nuevo">＋ Cargar</button><button class="tab" data-tab="lista">Trabajos</button><button class="tab" data-tab="respaldo">Respaldo</button>
+</nav>
+<section id="inicio" class="view">
+<div class="panel"><h2>Resumen</h2><div class="cards">
+<div class="metric"><small>Trabajos activos</small><strong id="mActivos">0</strong></div>
+<div class="metric"><small>Por cobrar</small><strong id="mPendiente">$0</strong></div>
+<div class="metric"><small>Cobrado</small><strong id="mCobrado">$0</strong></div>
+</div></div>
+<div class="panel"><h2>Rutas habituales</h2><div class="item"><strong>Lunes, martes, jueves y viernes</strong><div class="muted">La Toma ↔ San Luis</div></div><div class="item"><strong>Miércoles</strong><div class="muted">La Toma ↔ Río Cuarto</div></div><p class="muted">Podés cargar también trabajos de otros días o destinos.</p></div>
+<div class="panel"><h2>Últimos trabajos</h2><div id="ultimos"></div></div>
+</section>
+<section id="nuevo" class="view hidden">
+<div class="panel"><h2>Registrar trabajo</h2>
+<form id="jobForm"><div class="grid">
+<div><label>Fecha</label><input id="fecha" type="date" required></div>
+<div><label>Tipo de trabajo</label><select id="tipo"><option>Viaje</option><option>Encomienda</option><option>Pedido / encargo</option><option>Comisión / trámite</option><option>Otro</option></select></div>
+<div><label>Nombre del cliente</label><input id="cliente" placeholder="Nombre y apellido" required></div>
+<div><label>Destino</label><input id="destino" placeholder="Ej. San Luis"></div>
+<div class="full"><label>Detalle / dirección / observaciones</label><textarea id="detalle" placeholder="Qué hay que retirar, entregar o realizar"></textarea></div>
+<div><label>Importe ($)</label><input id="importe" type="number" min="0" step="0.01" placeholder="0"></div>
+<div><label>Estado del cobro</label><select id="cobro"><option>Pendiente</option><option>Pagado</option></select></div>
+<div><label>Estado del trabajo</label><select id="estado"><option>Pendiente</option><option>Retirado</option><option>Entregado</option></select></div>
+</div><button class="primary" type="submit">Guardar trabajo</button></form>
+</div></section>
+<section id="lista" class="view hidden">
+<div class="panel"><h2>Trabajos registrados</h2><div class="filters">
+<select id="fTipo"><option value="">Todos los tipos</option><option>Viaje</option><option>Encomienda</option><option>Pedido / encargo</option><option>Comisión / trámite</option><option>Otro</option></select>
+<select id="fEstado"><option value="">Todos los estados</option><option>Pendiente</option><option>Retirado</option><option>Entregado</option></select>
+</div><div id="trabajos"></div></div>
+</section>
+<section id="respaldo" class="view hidden">
+<div class="panel"><h2>Respaldo de datos</h2><p>Los datos de esta primera versión se guardan en el almacenamiento de este navegador. Para mayor seguridad, descargá una copia periódicamente. Si borrás los datos del navegador o cambiás de celular, podrías perderlos.</p>
+<div class="actions"><button class="secondary" id="exportar">Descargar copia JSON</button><button class="secondary" id="csv">Exportar planilla CSV</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<label>Restaurar una copia JSON</label><input type="file" id="importar" accept="application/json">
+<p class="muted">La sincronización automática con Google Sheets se configurará en una etapa siguiente, cuando esté habilitado el acceso a tu cuenta y se autorice la conexión.</p>
+</div>
+</section>
+<footer>Transporte Nicolas · Primera versión de prueba</footer>
+</main>
+<script>
+const KEY='tn_jobs_v1';
+let jobs=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n)||0);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(jobs));render()};
+function tab(name){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='lista')renderList()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+$('fecha').value=new Date().toISOString().slice(0,10);
+$('jobForm').addEventListener('submit',e=>{e.preventDefault();jobs.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),fecha:$('fecha').value,tipo:$('tipo').value,cliente:$('cliente').value.trim(),destino:$('destino').value.trim(),detalle:$('detalle').value.trim(),importe:Number($('importe').value)||0,cobro:$('cobro').value,estado:$('estado').value,created:new Date().toISOString()});save();e.target.reset();$('fecha').value=new Date().toISOString().slice(0,10);tab('lista')});
+function itemHTML(j){return `<article class="item"><div class="itemtop"><strong>${esc(j.cliente)}</strong><strong>${money(j.importe)}</strong></div><div class="muted">${esc(j.fecha)} · ${esc(j.tipo)}${j.destino?' · '+esc(j.destino):''}</div><div class="pills"><span class="pill ${j.cobro==='Pagado'?'ok':'warn'}">${esc(j.cobro)}</span><span class="pill">${esc(j.estado)}</span></div>${j.detalle?`<div class="muted">${esc(j.detalle)}</div>`:''}<div class="actions"><button class="secondary" onclick="cycle('${j.id}','estado')">Cambiar estado</button><button class="secondary" onclick="cycle('${j.id}','cobro')">Cambiar cobro</button><button class="danger" onclick="del('${j.id}')">Eliminar</button></div></article>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderList(){let arr=jobs.filter(j=>(!$('fTipo').value||j.tipo===$('fTipo').value)&&(!$('fEstado').value||j.estado===$('fEstado').value));$('trabajos').innerHTML=arr.length?arr.map(itemHTML).join(''):'<div class="empty">Todavía no hay trabajos cargados.</div>'}
+$('fTipo').onchange=renderList;$('fEstado').onchange=renderList;
+window.cycle=(id,k)=>{let j=jobs.find(x=>x.id===id);if(!j)return;if(k==='estado'){let a=['Pendiente','Retirado','Entregado'];j.estado=a[(a.indexOf(j.estado)+1)%a.length]}else j.cobro=j.cobro==='Pagado'?'Pendiente':'Pagado';save();renderList()};
+window.del=id=>{if(confirm('¿Eliminar este trabajo?')){jobs=jobs.filter(x=>x.id!==id);save();renderList()}};
+function render(){let active=jobs.filter(j=>j.estado!=='Entregado').length,pending=jobs.filter(j=>j.cobro!=='Pagado').reduce((s,j)=>s+j.importe,0),paid=jobs.filter(j=>j.cobro==='Pagado').reduce((s,j)=>s+j.importe,0);$('mActivos').textContent=active;$('mPendiente').textContent=money(pending);$('mCobrado').textContent=money(paid);$('ultimos').innerHTML=jobs.length?jobs.slice(0,4).map(itemHTML).join(''):'<div class="empty">Todavía no hay trabajos cargados. Tocá “Cargar” para comenzar.</div>';renderList()}
+$('exportar').onclick=()=>download('transporte-nicolas-respaldo.json',JSON.stringify({version:1,exportado:new Date().toISOString(),trabajos:jobs},null,2),'application/json');
+$('csv').onclick=()=>{let cols=['fecha','tipo','cliente','destino','detalle','importe','cobro','estado'];let rows=[cols.join(';'),...jobs.map(j=>cols.map(k=>'"'+String(j[k]??'').replace(/"/g,'""')+'"').join(';'))];download('transporte-nicolas-trabajos.csv','\ufeff'+rows.join('\n'),'text/csv;charset=utf-8')};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('importar').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.trabajos;if(!Array.isArray(arr))throw Error();if(confirm('La restauración reemplazará los trabajos actuales. ¿Continuar?')){jobs=arr;save();alert('Copia restaurada.')}}catch{alert('No se pudo leer el archivo. Elegí una copia JSON válida.')}e.target.value=''};
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
