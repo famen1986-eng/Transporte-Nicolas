@@ -1,203 +1,112 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102b46">
-<link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b46"><link rel="manifest" href="manifest.webmanifest">
 <title>Transporte Nicolas</title>
 <style>
-:root{--navy:#102b46;--blue:#1e5a83;--gold:#d6ad55;--bg:#f3f6f9;--ink:#182635;--muted:#687786;--line:#e1e7ed;--white:#fff;--green:#17683b;--red:#9e3028}
+:root{--navy:#102b46;--blue:#1d4e70;--gold:#d0ad68;--bg:#f3f6f9;--ink:#1b2938;--muted:#687786;--line:#dce4eb;--green:#176b49;--red:#a43c36}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,var(--navy),#1b5278);color:white;padding:20px 16px 16px;border-bottom:4px solid var(--gold)}
-.brand{font-weight:850;font-size:23px;letter-spacing:.3px}.sub{color:#d7e4ee;font-size:13px;margin-top:3px}
-main{max-width:1050px;margin:auto;padding:14px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
-.tab{flex:0 0 auto;border:1px solid var(--line);border-radius:11px;background:white;padding:10px 13px;font-weight:700;color:var(--navy);font-size:13px}
-.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.view.hidden{display:none!important}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:13px;box-shadow:0 3px 12px #102b4608}
-h2{font-size:18px;margin:0 0 12px;color:var(--navy)}h3{font-size:15px;margin:0 0 8px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
-label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 5px}
-input,select,textarea{width:100%;border:1px solid #cfd9e2;border-radius:10px;padding:11px;background:white;font:inherit;color:var(--ink);min-width:0}
-textarea{min-height:68px;resize:vertical}
-button{border:0;border-radius:10px;padding:11px 13px;font:700 13px system-ui;cursor:pointer}
-.primary{background:var(--navy);color:white;width:100%;margin-top:12px}.secondary{background:#eaf0f5;color:var(--navy)}.danger{background:#fff0ef;color:var(--red)}.success{background:#e6f5ec;color:var(--green)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metric{background:#f4f7fa;border-radius:12px;padding:11px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:20px;color:var(--navy);overflow-wrap:anywhere}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filters>*{flex:1;min-width:130px}
-.item{border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:9px}.itemtop{display:flex;justify-content:space-between;gap:10px}.item strong{color:var(--navy)}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf2f6;color:#425466}.pill.ok{background:#e6f5ec;color:#17683b}.pill.warn{background:#fff4dc;color:#815900}.pill.bad{background:#fff0ef;color:#9e3028}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.actions button{padding:8px 10px;font-size:12px}
-.muted{color:var(--muted);font-size:12px}.empty{text-align:center;padding:18px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.inline{display:flex;gap:8px;align-items:end}.inline>*{flex:1}.smallbtn{white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
-.note{background:#fff8e8;border:1px solid #f0dfb8;border-radius:10px;padding:10px;color:#735b24;font-size:12px}
-@media(max-width:650px){.columns{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.full{grid-column:auto}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.metric strong{font-size:16px}.brand{font-size:21px}}
-</style>
-</head>
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:17px 15px;border-bottom:4px solid var(--gold)}
+.head{max-width:1150px;margin:auto;display:flex;align-items:center;gap:13px}
+.logo{width:64px;height:64px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:0 0 64px}
+.logo svg{width:54px;height:54px}.brand{font-size:21px;font-weight:850;letter-spacing:.6px}.sub{font-size:11px;color:#e4d4ae;letter-spacing:1.2px;margin-top:3px}
+main{max-width:1150px;margin:auto;padding:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:4}
+nav button,.btn{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);padding:10px 13px;font-weight:750;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button{cursor:pointer}.view.hidden{display:none!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:13px;box-shadow:0 3px 12px #102b4608}
+h1,h2,h3{color:var(--navy);margin:0 0 10px}h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}
+.muted{font-size:12px;color:var(--muted)}.welcome{text-align:center;padding:27px 16px;background:linear-gradient(145deg,var(--navy),#1e5275);color:#fff;border:1px solid var(--gold)}
+.welcome .logo{width:86px;height:86px;margin:0 auto 12px}.welcome .logo svg{width:73px;height:73px}.welcome h1{color:#fff;font-size:25px}.welcome p{color:#e6edf3}.signature{font-size:10px;letter-spacing:2px;color:#dfc58e;margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wide{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}
+input,select,textarea{width:100%;min-width:0;padding:9px;border:1px solid #cbd6df;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:60px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:10px 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:850px;background:white}
+th,td{padding:7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#edf2f6;color:var(--navy);font-size:12px}
+td input{border-color:transparent;background:#fbfcfd;padding:7px;min-width:90px}td input:focus{outline:1px solid var(--gold);background:#fff}
+td .date{min-width:130px}td .amount{min-width:90px}td.check{text-align:center}td.check input{width:19px;height:19px;accent-color:var(--green)}
+.group{margin:15px 0}.grouphead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.pill{background:#edf2f6;color:#40556a;border-radius:20px;padding:4px 8px;font-size:11px}
+.small{padding:6px 8px;border:1px solid var(--line);background:white;border-radius:7px;color:var(--navy);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.metric{background:#f5f8fa;border:1px solid var(--line);border-radius:10px;padding:12px}.metric small{display:block;color:var(--muted)}.metric b{display:block;font-size:19px;color:var(--navy);margin-top:4px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.empty{text-align:center;color:var(--muted);padding:15px}.danger{background:#fff0ef;color:var(--red);border:0;border-radius:7px;padding:7px}
+footer{text-align:center;color:#83909c;padding:18px;font-size:11px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
 <body>
-<header><div class="brand">TRANSPORTE NICOLAS</div><div class="sub">Retiros · Entregas · Clientes · Administración</div></header>
+<header><div class="head"><div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#d9bf84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46"/><path d="M13 67 34 39l13 15 17-24 24 37M15 73h70"/><path d="M42 73c8-8 11-14 8-21-2-4-5-7-7-10M51 73c-4-8-2-14 5-19"/></svg></div><div><div class="brand">TRANSPORTE NICOLAS</div><div class="sub">RETIROS · ENTREGAS · PEDIDOS · COMISIONES</div></div></div></header>
 <main>
-<nav id="nav">
-<button class="tab active" data-tab="inicio">Inicio</button>
-<button class="tab" data-tab="nuevo">＋ Cargar</button>
-<button class="tab" data-tab="trabajos">Trabajos</button>
-<button class="tab" data-tab="clientes">Clientes</button>
-<button class="tab" data-tab="gastos">Gastos diarios</button>
-<button class="tab" data-tab="auto">Gastos del auto</button>
-<button class="tab" data-tab="estadisticas">Estadísticas</button>
-<button class="tab" data-tab="historial">Historial</button>
-<button class="tab" data-tab="respaldo">Respaldo</button>
+<nav>
+<button class="active" data-view="inicio">Inicio</button><button data-view="pedidos">Pedidos</button><button data-view="admin">Administración</button><button data-view="clientes">Clientes</button><button data-view="historial">Historial</button><button data-view="respaldo">Respaldo</button>
 </nav>
-
 <section id="inicio" class="view">
- <div class="panel"><h2>Resumen de hoy</h2><div class="cards">
-  <div class="metric"><small>Pendientes</small><strong id="mPendientes">0</strong></div>
-  <div class="metric"><small>Cobrado hoy</small><strong id="mCobrado">$0</strong></div>
-  <div class="metric"><small>Ganancia de hoy</small><strong id="mGanancia">$0</strong></div>
- </div></div>
- <div class="columns">
-  <div class="panel"><h2>Retiros de hoy · Mañana</h2><div id="retiroManana"></div></div>
-  <div class="panel"><h2>Retiros de hoy · Tarde</h2><div id="retiroTarde"></div></div>
-  <div class="panel"><h2>Entregas de hoy · Mañana</h2><div id="entregaManana"></div></div>
-  <div class="panel"><h2>Entregas de hoy · Tarde</h2><div id="entregaTarde"></div></div>
- </div>
- <div class="panel"><h2>Rutas habituales</h2><div class="item"><strong>Lunes, martes, jueves y viernes</strong><div class="muted">La Toma ↔ San Luis</div></div><div class="item"><strong>Miércoles</strong><div class="muted">La Toma ↔ Río Cuarto</div></div></div>
+<div class="panel welcome"><div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#d9bf84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46"/><path d="M13 67 34 39l13 15 17-24 24 37M15 73h70"/><path d="M42 73c8-8 11-14 8-21-2-4-5-7-7-10M51 73c-4-8-2-14 5-19"/></svg></div><h1>Bienvenido a Transporte Nicolas</h1><p>Tu trabajo diario, organizado en un solo lugar.</p><button class="btn primary" onclick="show('pedidos')">Ir a los pedidos</button><div class="signature">UNA HERRAMIENTA DE AUTO GO</div></div>
+<div class="panel"><h2>Acceso rápido</h2><button class="btn primary" onclick="show('pedidos')">Abrir planilla de pedidos</button></div>
 </section>
-
-<section id="nuevo" class="view hidden">
- <div class="panel"><h2>Registrar retiro o entrega</h2>
- <form id="jobForm"><div class="grid">
-  <div><label>Fecha</label><input id="fecha" type="date" required></div>
-  <div><label>Movimiento</label><select id="movimiento"><option>Retiro</option><option>Entrega</option></select></div>
-  <div><label>Turno</label><select id="turno"><option>Mañana</option><option>Tarde</option></select></div>
-  <div><label>Tipo de trabajo</label><select id="tipo"><option>Encomienda</option><option>Pedido / encargo</option><option>Comisión / trámite</option><option>Viaje</option><option>Otro</option></select></div>
-  <div class="full"><label>Cliente (elegí uno guardado o escribí uno nuevo)</label><input id="cliente" list="listaClientes" placeholder="Nombre del cliente" required><datalist id="listaClientes"></datalist></div>
-  <div><label>Destino / dirección</label><input id="destino" placeholder="Calle, localidad o destino"></div>
-  <div><label>Importe ($)</label><input id="importe" type="number" min="0" step="0.01" placeholder="0"></div>
-  <div class="full"><label>Descripción / observaciones</label><textarea id="detalle" placeholder="Qué hay que retirar, entregar o realizar"></textarea></div>
-  <div><label>Estado del cobro</label><select id="cobro"><option>Pendiente</option><option>Pagado</option></select></div>
-  <div><label>Estado del trabajo</label><select id="estado"><option>Pendiente</option><option>Retirado</option><option>Entregado</option><option>Completado</option><option>Cancelado</option><option>Rechazado</option></select></div>
-  <div class="full" id="motivoWrap" style="display:none"><label>Motivo de cancelación o rechazo</label><textarea id="motivo" placeholder="Indicá brevemente el motivo"></textarea></div>
- </div><button class="primary" type="submit">Guardar trabajo</button></form>
- </div>
+<section id="pedidos" class="view hidden">
+<div class="panel"><h1>Planilla de pedidos</h1><p class="muted">Editá cada dato directamente en la fila. Los cambios se guardan automáticamente.</p>
+<div class="toolbar"><div><label>Consultar fecha</label><input type="date" id="filterDate"></div><button class="btn" onclick="clearDate()">Ver todos los días</button></div>
+<div id="groups"></div>
+</div></section>
+<section id="admin" class="view hidden">
+<div class="panel"><h1>Administración</h1><h2>Gastos diarios</h2><p class="muted">Los gastos se descuentan del dinero efectivamente cobrado para calcular la ganancia del día.</p>
+<div class="grid"><div><label>Fecha</label><input type="date" id="gDate"></div><div><label>Concepto</label><select id="gType"><option>Combustible</option><option>Aceite / consumibles</option><option>Viáticos</option><option>Otros</option></select></div><div><label>Descripción</label><input id="gDesc" placeholder="Detalle"></div><div><label>Importe</label><input type="number" id="gAmount" min="0" step="0.01"></div></div><div class="toolbar"><button class="btn primary" onclick="addExpense()">Guardar gasto</button></div><div id="expenseList"></div><div id="gainCards" class="cards"></div>
+</div>
+<div class="panel"><h2>Mantenimiento del auto</h2><p class="muted">Se registra aparte y no se descuenta de la ganancia diaria.</p>
+<div class="grid"><div><label>Fecha</label><input type="date" id="mDate"></div><div><label>Concepto</label><select id="mType"><option>Aceite y filtros</option><option>Neumáticos</option><option>Frenos</option><option>Batería</option><option>Repuestos</option><option>Reparaciones</option><option>Service general</option><option>Otros</option></select></div><div><label>Descripción</label><input id="mDesc"></div><div><label>Importe</label><input type="number" id="mAmount" min="0" step="0.01"></div></div><div class="toolbar"><button class="btn primary" onclick="addMaintenance()">Guardar mantenimiento</button></div><div id="maintenanceList"></div>
+</div>
+<div class="panel"><h2>Estadísticas y análisis</h2><div class="toolbar"><div><label>Período</label><select id="period"><option value="day">Día</option><option value="week">Semana</option><option value="month">Mes</option></select></div><div><label>Fecha de referencia</label><input type="date" id="periodDate"></div><button class="btn" onclick="renderStats()">Actualizar</button></div><div id="statsCards" class="cards"></div><div id="statsDetail"></div></div>
 </section>
-
-<section id="trabajos" class="view hidden">
- <div class="panel"><h2>Trabajos pendientes</h2><div class="filters">
-  <select id="fMovimiento"><option value="">Retiros y entregas</option><option>Retiro</option><option>Entrega</option></select>
-  <select id="fFecha"><option value="hoy">Solo hoy</option><option value="todos">Todas las fechas</option><option value="semana">Esta semana</option></select>
-  <select id="fDia"><option value="">Todos los días</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select>
- </div><div id="listaTrabajos"></div></div>
-</section>
-
-<section id="clientes" class="view hidden">
- <div class="panel"><h2>Clientes</h2><p class="muted">Los nombres que cargues en los trabajos se guardan para poder reutilizarlos y agrupar sus pedidos.</p><div class="inline"><div><label>Agregar cliente</label><input id="nuevoCliente" placeholder="Nombre del cliente"></div><button class="secondary smallbtn" id="agregarCliente">Guardar</button></div><div id="listaClientesVista"></div></div>
- <div class="panel"><h2>Análisis de cliente</h2><label>Seleccionar cliente</label><select id="clienteAnalisis"><option value="">Elegí un cliente</option></select><div id="detalleCliente"></div></div>
-</section>
-
-<section id="gastos" class="view hidden">
- <div class="panel"><h2>Gastos diarios</h2><form id="gastoForm"><div class="grid">
-  <div><label>Fecha</label><input id="gFecha" type="date" required></div>
-  <div><label>Concepto</label><select id="gTipo"><option>Combustible</option><option>Aceite / consumibles</option><option>Viáticos</option><option>Otros</option></select></div>
-  <div class="full"><label>Descripción</label><input id="gDetalle" placeholder="Detalle (opcional)"></div>
-  <div class="full"><label>Importe ($)</label><input id="gImporte" type="number" min="0" step="0.01" required></div>
- </div><button class="primary">Guardar gasto diario</button></form></div>
- <div class="panel"><h2>Gastos registrados</h2><div class="filters"><input id="gFiltroFecha" type="month"></div><div id="listaGastos"></div></div>
-</section>
-
-<section id="auto" class="view hidden">
- <div class="panel"><h2>Gastos de mantenimiento del auto</h2><form id="autoForm"><div class="grid">
-  <div><label>Fecha</label><input id="aFecha" type="date" required></div>
-  <div><label>Concepto</label><select id="aTipo"><option>Cambio de aceite y filtros</option><option>Neumáticos</option><option>Frenos</option><option>Batería</option><option>Repuestos</option><option>Reparaciones</option><option>Service general</option><option>Otros</option></select></div>
-  <div class="full"><label>Descripción</label><input id="aDetalle" placeholder="Qué mantenimiento o reparación se realizó"></div>
-  <div class="full"><label>Importe ($)</label><input id="aImporte" type="number" min="0" step="0.01" required></div>
- </div><button class="primary">Guardar gasto del auto</button></form></div>
- <div class="panel"><h2>Historial de mantenimiento</h2><div class="filters"><input id="aFiltroFecha" type="month"></div><div id="listaAuto"></div></div>
-</section>
-
-<section id="estadisticas" class="view hidden">
- <div class="panel"><h2>Estadísticas</h2><div class="filters"><select id="periodo"><option value="dia">Día</option><option value="semana">Semana</option><option value="mes">Mes</option></select><input id="fechaPeriodo" type="date"></div>
- <div class="cards">
-  <div class="metric"><small>Pedidos creados</small><strong id="sPedidos">0</strong></div>
-  <div class="metric"><small>Ingresos cobrados</small><strong id="sIngresos">$0</strong></div>
-  <div class="metric"><small>Gastos diarios</small><strong id="sGastos">$0</strong></div>
- </div><div class="cards" style="margin-top:8px">
-  <div class="metric"><small>Ganancia diaria/neta</small><strong id="sGanancia">$0</strong></div>
-  <div class="metric"><small>Cancelados</small><strong id="sCancelados">0</strong></div>
-  <div class="metric"><small>Rechazados</small><strong id="sRechazados">0</strong></div>
- </div><p class="muted">La ganancia se calcula con los cobros efectivamente recibidos menos los gastos diarios del período. Los gastos de mantenimiento del auto se muestran aparte y no se descuentan.</p>
- <div id="sDetalle"></div></div>
-</section>
-
-<section id="historial" class="view hidden">
- <div class="panel"><h2>Historial de trabajos cerrados</h2><div class="filters">
-  <select id="hEstado"><option value="">Todos los estados cerrados</option><option>Retirado</option><option>Entregado</option><option>Completado</option><option>Cancelado</option><option>Rechazado</option></select>
-  <select id="hDia"><option value="">Todos los días</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select>
-  <input id="hCliente" placeholder="Buscar cliente">
- </div><div id="listaHistorial"></div></div>
-</section>
-
-<section id="respaldo" class="view hidden">
- <div class="panel"><h2>Respaldo de datos</h2><div class="note">Por ahora, los datos se guardan en este navegador. Descargá una copia JSON periódicamente. La sincronización con Google Sheets queda para una etapa posterior.</div>
- <div class="actions"><button class="secondary" id="exportar">Descargar copia JSON</button><button class="secondary" id="csv">Exportar trabajos CSV</button></div>
- <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><label>Restaurar copia JSON</label><input type="file" id="importar" accept="application/json">
- <p class="muted">No borres los datos del navegador ni cambies de dispositivo sin descargar antes una copia.</p></div>
-</section>
-<footer>Transporte Nicolas · Aplicación de gestión</footer>
-</main>
+<section id="clientes" class="view hidden"><div class="panel"><h1>Clientes</h1><p class="muted">Los nombres se guardan al cargar pedidos y se reutilizan para evitar duplicados.</p><div id="clientList"></div></div></section>
+<section id="historial" class="view hidden"><div class="panel"><h1>Historial</h1><div class="toolbar"><div><label>Cliente</label><input id="hClient" placeholder="Buscar cliente"></div><div><label>Fecha</label><input id="hDate" type="date"></div><div><label>Estado</label><select id="hStatus"><option value="">Todos</option><option>Retirado</option><option>Entregado</option><option>Completado</option><option>Cancelado</option><option>Rechazado</option></select></div></div><div id="historyList"></div></div></section>
+<section id="respaldo" class="view hidden"><div class="panel"><h1>Respaldo</h1><p class="muted">Los datos se guardan en este navegador. Descargá una copia periódicamente. Google Sheets todavía no está conectado.</p><div class="toolbar"><button class="btn primary" onclick="backup()">Descargar respaldo JSON</button><button class="btn" onclick="exportCSV()">Exportar pedidos CSV</button></div><label>Restaurar respaldo JSON</label><input type="file" id="restore" accept="application/json"></div></section>
+</main><footer>Transporte Nicolas · Auto Go</footer>
 <script>
-const KEY='tn_jobs_v1', EXTRA='tn_extra_v2';
-let jobs=JSON.parse(localStorage.getItem(KEY)||'[]');
-let extra=JSON.parse(localStorage.getItem(EXTRA)||'{"clientes":[],"gastos":[],"auto":[]}');
-if(!Array.isArray(jobs))jobs=[];
-if(!Array.isArray(extra.clientes))extra.clientes=[];
-if(!Array.isArray(extra.gastos))extra.gastos=[];
-if(!Array.isArray(extra.auto))extra.auto=[];
-const $=id=>document.getElementById(id);
-const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const $=id=>document.getElementById(id), today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n)||0);
-const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const closed=j=>['Entregado','Completado','Cancelado','Rechazado'].includes(j.estado)||(j.movimiento==='Retiro'&&j.estado==='Retirado');
-function save(){localStorage.setItem(KEY,JSON.stringify(jobs));localStorage.setItem(EXTRA,JSON.stringify(extra));renderAll()}
-function tab(name){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='trabajos')renderJobs();if(name==='clientes')renderClients();if(name==='gastos')renderExpenses();if(name==='auto')renderAuto();if(name==='estadisticas')renderStats();if(name==='historial')renderHistory()}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
-['fecha','gFecha','aFecha','fechaPeriodo'].forEach(id=>$(id).value=today());
-$('jobForm').addEventListener('submit',e=>{e.preventDefault();const name=$('cliente').value.trim();if(!name)return;addClient(name);jobs.unshift({id:makeId(),fecha:$('fecha').value,movimiento:$('movimiento').value,turno:$('turno').value,tipo:$('tipo').value,cliente:name,destino:$('destino').value.trim(),detalle:$('detalle').value.trim(),importe:Number($('importe').value)||0,cobro:$('cobro').value,estado:$('estado').value,motivo:$('motivo').value.trim(),created:new Date().toISOString()});save();e.target.reset();$('fecha').value=today();$('motivoWrap').style.display='none';tab('inicio')});
-$('estado').onchange=()=>{$('motivoWrap').style.display=['Cancelado','Rechazado'].includes($('estado').value)?'block':'none'};
-function makeId(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)}
-function addClient(n){n=n.trim();if(n&&!extra.clientes.some(x=>x.toLowerCase()===n.toLowerCase()))extra.clientes.push(n);extra.clientes.sort((a,b)=>a.localeCompare(b,'es'))}
-function fillClients(){const opts=extra.clientes.map(n=>`<option value="${safe(n)}"></option>`).join('');$('listaClientes').innerHTML=opts;$('clienteAnalisis').innerHTML='<option value="">Elegí un cliente</option>'+extra.clientes.map(n=>`<option>${safe(n)}</option>`).join('')}
-function cardHTML(j){return `<article class="item"><div class="itemtop"><strong>${safe(j.cliente)}</strong><strong>${money(j.importe)}</strong></div><div class="muted">${safe(j.fecha)} · ${safe(j.movimiento||'Trabajo')} · ${safe(j.turno||'')} · ${safe(j.tipo||'')}${j.destino?' · '+safe(j.destino):''}</div><div class="pills"><span class="pill ${j.cobro==='Pagado'?'ok':'warn'}">${safe(j.cobro||'Pendiente de cobro')}</span><span class="pill ${['Cancelado','Rechazado'].includes(j.estado)?'bad':closed(j)?'ok':'warn'}">${safe(j.estado||'Pendiente')}</span></div>${j.detalle?`<div class="muted">${safe(j.detalle)}</div>`:''}${j.motivo?`<div class="muted">Motivo: ${safe(j.motivo)}</div>`:''}<div class="actions">${!closed(j)?`<select aria-label="Cambiar estado" onchange="setStatus('${j.id}',this.value)"><option value="">Cambiar estado…</option>${['Pendiente','Retirado','Entregado','Completado','Cancelado','Rechazado'].map(s=>`<option>${s}</option>`).join('')}</select>`:''}<button class="secondary" onclick="togglePay('${j.id}')">${j.cobro==='Pagado'?'Marcar impago':'Marcar cobrado'}</button></div></article>`}
-window.setStatus=(id,status)=>{if(!status)return;const j=jobs.find(x=>x.id===id);if(!j)return;j.estado=status;if(['Cancelado','Rechazado'].includes(status)){const m=prompt('Motivo de '+status.toLowerCase()+' (opcional):',j.motivo||'');if(m!==null)j.motivo=m.trim()}save()};
-window.togglePay=id=>{const j=jobs.find(x=>x.id===id);if(j){j.cobro=j.cobro==='Pagado'?'Pendiente':'Pagado';j.fechaCobro=j.cobro==='Pagado'?today():'';save()}};
-function renderHome(){const d=today(),active=jobs.filter(j=>!closed(j));$('mPendientes').textContent=active.length;$('mCobrado').textContent=money(jobs.filter(j=>j.cobro==='Pagado'&&(j.fechaCobro||j.fecha)===d).reduce((s,j)=>s+j.importe,0));const spent=extra.gastos.filter(g=>g.fecha===d).reduce((s,g)=>s+g.importe,0);$('mGanancia').textContent=money(jobs.filter(j=>j.cobro==='Pagado'&&(j.fechaCobro||j.fecha)===d).reduce((s,j)=>s+j.importe,0)-spent);
-[['Retiro','Mañana','retiroManana'],['Retiro','Tarde','retiroTarde'],['Entrega','Mañana','entregaManana'],['Entrega','Tarde','entregaTarde']].forEach(([m,t,id])=>{const a=active.filter(j=>j.fecha===d&&(j.movimiento||'Entrega')===m&&(j.turno||'Mañana')===t);$(id).innerHTML=a.length?a.map(cardHTML).join(''):'<div class="empty">Sin trabajos pendientes</div>'})}
-function renderJobs(){let a=jobs.filter(j=>!closed(j));const mv=$('fMovimiento').value,fd=$('fFecha').value,dy=$('fDia').value;if(mv)a=a.filter(j=>(j.movimiento||'Entrega')===mv);if(fd==='hoy')a=a.filter(j=>j.fecha===today());if(fd==='semana'){const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-(now.getDay()+6)%7);const sun=new Date(mon);sun.setDate(mon.getDate()+6);a=a.filter(j=>j.fecha>=mon.toISOString().slice(0,10)&&j.fecha<=sun.toISOString().slice(0,10))}if(dy!=='')a=a.filter(j=>new Date(j.fecha+'T12:00:00').getDay()===Number(dy));$('listaTrabajos').innerHTML=a.length?a.map(cardHTML).join(''):'<div class="empty">No hay trabajos pendientes con esos filtros.</div>'}
-['fMovimiento','fFecha','fDia'].forEach(id=>$(id).onchange=renderJobs);
-function renderClients(){fillClients();$('listaClientesVista').innerHTML=extra.clientes.length?extra.clientes.map(n=>`<div class="item"><strong>${safe(n)}</strong><div class="muted">${jobs.filter(j=>j.cliente.toLowerCase()===n.toLowerCase()).length} trabajos registrados</div></div>`).join(''):'<div class="empty">Todavía no hay clientes guardados.</div>'}
-$('agregarCliente').onclick=()=>{const n=$('nuevoCliente').value.trim();if(!n)return;addClient(n);$('nuevoCliente').value='';save()};
-$('clienteAnalisis').onchange=()=>{const n=$('clienteAnalisis').value;if(!n){$('detalleCliente').innerHTML='';return}const a=jobs.filter(j=>j.cliente.toLowerCase()===n.toLowerCase()),paid=a.filter(j=>j.cobro==='Pagado').reduce((s,j)=>s+j.importe,0);$('detalleCliente').innerHTML=`<div class="cards" style="margin-top:12px"><div class="metric"><small>Pedidos</small><strong>${a.length}</strong></div><div class="metric"><small>Cobrados</small><strong>${money(paid)}</strong></div><div class="metric"><small>Cancelados/rechazados</small><strong>${a.filter(j=>['Cancelado','Rechazado'].includes(j.estado)).length}</strong></div></div>${a.length?a.map(cardHTML).join(''):'<div class="empty">Sin pedidos.</div>'}`};
-$('gastoForm').onsubmit=e=>{e.preventDefault();extra.gastos.unshift({id:makeId(),fecha:$('gFecha').value,tipo:$('gTipo').value,detalle:$('gDetalle').value.trim(),importe:Number($('gImporte').value)||0});save();e.target.reset();$('gFecha').value=today()};
-$('autoForm').onsubmit=e=>{e.preventDefault();extra.auto.unshift({id:makeId(),fecha:$('aFecha').value,tipo:$('aTipo').value,detalle:$('aDetalle').value.trim(),importe:Number($('aImporte').value)||0});save();e.target.reset();$('aFecha').value=today()};
-function expenseHTML(x,kind){return `<div class="item"><div class="itemtop"><strong>${safe(x.tipo)}</strong><strong>${money(x.importe)}</strong></div><div class="muted">${safe(x.fecha)}${x.detalle?' · '+safe(x.detalle):''}</div><div class="actions"><button class="danger" onclick="deleteExpense('${kind}','${x.id}')">Eliminar</button></div></div>`}
-window.deleteExpense=(kind,id)=>{if(!confirm('¿Eliminar este gasto?'))return;extra[kind]=extra[kind].filter(x=>x.id!==id);save()};
-function monthFilter(arr,id){const m=$(id).value;return m?arr.filter(x=>x.fecha.slice(0,7)===m):arr}
-function renderExpenses(){$('listaGastos').innerHTML=monthFilter(extra.gastos,'gFiltroFecha').map(x=>expenseHTML(x,'gastos')).join('')||'<div class="empty">No hay gastos para mostrar.</div>'}
-function renderAuto(){$('listaAuto').innerHTML=monthFilter(extra.auto,'aFiltroFecha').map(x=>expenseHTML(x,'auto')).join('')||'<div class="empty">No hay gastos de mantenimiento registrados.</div>'}
-$('gFiltroFecha').onchange=renderExpenses;$('aFiltroFecha').onchange=renderAuto;
-function periodRange(){const val=$('fechaPeriodo').value||today(),mode=$('periodo').value;let start=val,end=val;if(mode==='mes'){start=val.slice(0,7)+'-01';const d=new Date(start+'T12:00:00');d.setMonth(d.getMonth()+1);d.setDate(0);end=d.toISOString().slice(0,10)}else if(mode==='semana'){const d=new Date(val+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);start=d.toISOString().slice(0,10);d.setDate(d.getDate()+6);end=d.toISOString().slice(0,10)}return {start,end}}
-function renderStats(){const {start,end}=periodRange(),inRange=x=>x>=start&&x<=end;const a=jobs.filter(j=>inRange(j.fecha)),income=jobs.filter(j=>j.cobro==='Pagado'&&inRange(j.fechaCobro||j.fecha)).reduce((s,j)=>s+j.importe,0),spent=extra.gastos.filter(g=>inRange(g.fecha)).reduce((s,g)=>s+g.importe,0);$('sPedidos').textContent=a.length;$('sIngresos').textContent=money(income);$('sGastos').textContent=money(spent);$('sGanancia').textContent=money(income-spent);$('sCancelados').textContent=a.filter(j=>j.estado==='Cancelado').length;$('sRechazados').textContent=a.filter(j=>j.estado==='Rechazado').length;const maint=extra.auto.filter(x=>inRange(x.fecha)).reduce((s,x)=>s+x.importe,0);$('sDetalle').innerHTML=`<div class="item"><strong>Gastos del auto (aparte)</strong><div>${money(maint)}</div><div class="muted">No se descuentan de la ganancia diaria.</div></div>`}
-$('periodo').onchange=renderStats;$('fechaPeriodo').onchange=renderStats;
-function renderHistory(){let a=jobs.filter(closed),st=$('hEstado').value,dy=$('hDia').value,cl=$('hCliente').value.trim().toLowerCase();if(st)a=a.filter(j=>j.estado===st);if(dy!=='')a=a.filter(j=>new Date(j.fecha+'T12:00:00').getDay()===Number(dy));if(cl)a=a.filter(j=>j.cliente.toLowerCase().includes(cl));$('listaHistorial').innerHTML=a.length?a.map(cardHTML).join(''):'<div class="empty">Todavía no hay trabajos cerrados.</div>'}
-['hEstado','hDia','hCliente'].forEach(id=>$(id).addEventListener(id==='hCliente'?'input':'change',renderHistory));
-$('exportar').onclick=()=>download('transporte-nicolas-respaldo.json',JSON.stringify({version:2,exportado:new Date().toISOString(),trabajos:jobs,extra},null,2),'application/json');
-$('csv').onclick=()=>{const cols=['fecha','movimiento','turno','tipo','cliente','destino','detalle','importe','cobro','estado','motivo'];const rows=[cols.join(';'),...jobs.map(j=>cols.map(k=>'"'+String(j[k]??'').replace(/"/g,'""')+'"').join(';'))];download('transporte-nicolas-trabajos.csv','\ufeff'+rows.join('\n'),'text/csv;charset=utf-8')};
-function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('importar').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.trabajos))throw Error();if(confirm('La restauración reemplazará los datos actuales. ¿Continuar?')){jobs=d.trabajos;extra=d.extra||{clientes:[],gastos:[],auto:[]};save();alert('Copia restaurada.')}}catch{alert('No se pudo leer una copia válida.')}e.target.value=''};
-function renderAll(){fillClients();renderHome();renderJobs();if(!$('gastos').classList.contains('hidden'))renderExpenses();if(!$('auto').classList.contains('hidden'))renderAuto();if(!$('estadisticas').classList.contains('hidden'))renderStats();if(!$('historial').classList.contains('hidden'))renderHistory()}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let jobs=JSON.parse(localStorage.getItem('tn_jobs_v1')||'[]');
+let extra=JSON.parse(localStorage.getItem('tn_extra_v2')||'{}');
+if(!Array.isArray(jobs))jobs=[];
+let clients=Array.isArray(extra.clients)?extra.clients:(Array.isArray(extra.clientes)?extra.clientes:[]);
+let expenses=Array.isArray(extra.expenses)?extra.expenses:(Array.isArray(extra.gastos)?extra.gastos:[]);
+let maintenance=Array.isArray(extra.maintenance)?extra.maintenance:(Array.isArray(extra.auto)?extra.auto:[]);
+jobs=jobs.map(j=>{let old=j.tipo||'';let movement=j.movimiento||j.tipoMovimiento||(['Retiro','Entrega'].includes(old)?old:'Retiro');return {...j,id:j.id||String(Date.now()+Math.random()),fecha:j.fecha||today(),movimiento:movement,tipo:(['Retiro','Entrega'].includes(old)?(j.clase||'Otro'):old)||'Otro',turno:j.turno||'Mañana',cliente:j.cliente||'',destino:j.destino||'',importe:Number(j.importe||0),entregado:j.entregado??(['Entregado','Completado'].includes(j.estado)),pago:j.pago??(['Pagado','Cobrado'].includes(j.cobro)),observaciones:j.observaciones||j.detalle||'',estado:j.estado||'Pendiente',motivo:j.motivo||'',fechaCobro:j.fechaCobro||((['Pagado','Cobrado'].includes(j.cobro))?(j.fecha||today()):'')};});
+function save(){localStorage.setItem('tn_jobs_v1',JSON.stringify(jobs));localStorage.setItem('tn_extra_v2',JSON.stringify({clients,expenses,maintenance}));renderAll();}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='pedidos')renderJobs();if(id==='admin'){renderExpenses();renderMaintenance();renderStats()}if(id==='clientes')renderClients();if(id==='historial')renderHistory();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+const closed=j=>['Completado','Cancelado','Rechazado'].includes(j.estado)||(j.movimiento==='Retiro'&&j.estado==='Retirado');
+function addClient(n){n=n.trim();if(n&&!clients.some(x=>x.toLowerCase()===n.toLowerCase()))clients.push(n);}
+function addJob(m,t){jobs.unshift({id:String(Date.now()+Math.random()),fecha:$('filterDate').value||today(),movimiento:m,turno:t,tipo:'Otro',cliente:'',destino:'',importe:0,entregado:false,pago:false,observaciones:'',estado:'Pendiente',cobro:'Pendiente'});save();}
+function cell(i,k,val,type='text',cls=''){let v=String(val??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');if(type==='checkbox')return `<input type="checkbox" ${val?'checked':''} onchange="edit(${i},'${k}',this.checked)">`;return `<input class="${cls}" type="${type}" value="${v}" onchange="edit(${i},'${k}',this.value)">`;}
+window.edit=(i,k,v)=>{jobs[i][k]=k==='importe'?Number(v)||0:v;if(k==='cliente')addClient(v);if(k==='pago'){jobs[i].cobro=v?'Pagado':'Pendiente';jobs[i].fechaCobro=v?today():'';}if(k==='entregado'&&v)jobs[i].estadoEntrega='Entregado';save();};
+function renderJobs(){let d=$('filterDate').value;let groups=[['Retiro','Mañana'],['Retiro','Tarde'],['Entrega','Mañana'],['Entrega','Tarde']];$('groups').innerHTML=groups.map(([m,t])=>{let items=jobs.map((j,i)=>({j,i})).filter(x=>x.j.movimiento===m&&x.j.turno===t&&(!d||x.j.fecha===d)&&!closed(x.j));return `<div class="group"><div class="grouphead"><h3>${m}s · ${t}</h3><span class="pill">${items.length} pedidos</span></div><div class="toolbar"><button class="btn" onclick="addJob('${m}','${t}')">＋ Agregar ${m.toLowerCase()}</button></div><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Dirección</th><th>Importe</th><th>Entregado</th><th>Pago</th><th>Observaciones</th><th>Estado</th></tr></thead><tbody>${items.map(({j,i})=>`<tr><td>${cell(i,'fecha',j.fecha,'date','date')}</td><td>${cell(i,'cliente',j.cliente)}</td><td>${cell(i,'destino',j.destino)}</td><td>${cell(i,'importe',j.importe,'number','amount')}</td><td class="check">${cell(i,'entregado',j.entregado,'checkbox')}</td><td class="check">${cell(i,'pago',j.pago,'checkbox')}</td><td>${cell(i,'observaciones',j.observaciones)}</td><td><select onchange="setStatus(${i},this.value)"><option value="Pendiente" ${j.estado==='Pendiente'?'selected':''}>Pendiente</option><option value="Retirado" ${j.estado==='Retirado'?'selected':''}>Retirado</option><option value="Entregado" ${j.estado==='Entregado'?'selected':''}>Entregado</option><option value="Completado" ${j.estado==='Completado'?'selected':''}>Completado</option><option value="Cancelado" ${j.estado==='Cancelado'?'selected':''}>Cancelado</option><option value="Rechazado" ${j.estado==='Rechazado'?'selected':''}>Rechazado</option></select></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No hay pedidos en esta lista.</td></tr>'}</tbody></table></div></div>`}).join('');}
+window.setStatus=(i,v)=>{jobs[i].estado=v;if(['Cancelado','Rechazado'].includes(v)){let reason=prompt('Motivo de '+v.toLowerCase()+':',jobs[i].motivo||'');jobs[i].motivo=reason||'';}save();};
+function clearDate(){$('filterDate').value='';renderJobs();}
+$('filterDate').value=today();$('filterDate').onchange=renderJobs;
+function addExpense(){let n=Number($('gAmount').value);if(!n||n<0){alert('Ingresá un importe válido.');return;}expenses.unshift({id:String(Date.now()),fecha:$('gDate').value||today(),tipo:$('gType').value,desc:$('gDesc').value,importe:n});$('gAmount').value='';$('gDesc').value='';save();}
+function addMaintenance(){let n=Number($('mAmount').value);if(!n||n<0){alert('Ingresá un importe válido.');return;}maintenance.unshift({id:String(Date.now()),fecha:$('mDate').value||today(),tipo:$('mType').value,desc:$('mDesc').value,importe:n});$('mAmount').value='';$('mDesc').value='';save();}
+function del(arr,id){if(confirm('¿Eliminar este registro?')){let ix=arr.findIndex(x=>x.id===id);if(ix>=0)arr.splice(ix,1);save();}}
+function renderExpenses(){let d=$('gDate').value||today(),a=expenses.filter(x=>x.fecha===d);$('expenseList').innerHTML='<h3>Gastos de '+d+'</h3>'+(a.map(x=>`<div class="item">${esc(x.tipo)} · ${esc(x.desc)} · <b>${money(x.importe)}</b> <button class="small" onclick="del(expenses,'${x.id}')">Eliminar</button></div>`).join('')||'<p class="muted">No hay gastos para esta fecha.</p>');let collected=jobs.filter(j=>j.pago&&(j.fechaCobro||j.fecha)===d).reduce((s,j)=>s+j.importe,0),spent=a.reduce((s,x)=>s+x.importe,0);$('gainCards').innerHTML=`<div class="metric">Cobrado realmente<b>${money(collected)}</b></div><div class="metric">Gastos diarios<b>${money(spent)}</b></div><div class="metric">Ganancia del día<b>${money(collected-spent)}</b></div>`;}
+function renderMaintenance(){$('maintenanceList').innerHTML=maintenance.map(x=>`<div class="item">${esc(x.fecha)} · ${esc(x.tipo)} · ${esc(x.desc)} · <b>${money(x.importe)}</b> <button class="small" onclick="del(maintenance,'${x.id}')">Eliminar</button></div>`).join('')||'<p class="muted">Todavía no hay mantenimientos registrados.</p>';}
+$('gDate').value=today();$('mDate').value=today();$('gDate').onchange=renderExpenses;
+function range(){let d=$('periodDate').value||today(),mode=$('period').value,s=d,e=d;if(mode==='month'){s=d.slice(0,7)+'-01';let x=new Date(s+'T12:00:00');x.setMonth(x.getMonth()+1);x.setDate(0);e=x.toLocaleDateString('en-CA');}if(mode==='week'){let x=new Date(d+'T12:00:00');x.setDate(x.getDate()-(x.getDay()+6)%7);s=x.toLocaleDateString('en-CA');x.setDate(x.getDate()+6);e=x.toLocaleDateString('en-CA');}return [s,e];}
+function renderStats(){let [s,e]=range(),inRange=d=>d>=s&&d<=e,orders=jobs.filter(j=>inRange(j.fecha)),paid=jobs.filter(j=>j.pago&&inRange(j.fechaCobro||j.fecha)).reduce((a,j)=>a+j.importe,0),cost=expenses.filter(x=>inRange(x.fecha)).reduce((a,x)=>a+x.importe,0),maint=maintenance.filter(x=>inRange(x.fecha)).reduce((a,x)=>a+x.importe,0);$('statsCards').innerHTML=[['Pedidos',orders.length],['Cobrado',money(paid)],['Gastos diarios',money(cost)],['Ganancia',money(paid-cost)],['Cancelados / rechazados',orders.filter(j=>['Cancelado','Rechazado'].includes(j.estado)).length],['Mantenimiento aparte',money(maint)]].map(x=>`<div class="metric"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');}
+$('periodDate').value=today();$('period').onchange=renderStats;$('periodDate').onchange=renderStats;
+function renderClients(){let names=[...new Set(clients.concat(jobs.map(j=>j.cliente).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));$('clientList').innerHTML=names.map(n=>{let a=jobs.filter(j=>j.cliente.toLowerCase()===n.toLowerCase());return `<div class="item"><b>${esc(n)}</b><p class="muted">${a.length} pedidos · ${a.filter(j=>j.entregado).length} entregados · ${a.filter(j=>j.pago).length} pagos · ${a.filter(j=>['Cancelado','Rechazado'].includes(j.estado)).length} cancelados/rechazados · Importes ${money(a.reduce((s,j)=>s+j.importe,0))}</p></div>`}).join('')||'<p class="muted">Los clientes aparecerán al cargar pedidos.</p>';}
+function renderHistory(){let a=jobs.filter(j=>['Retirado','Entregado','Completado','Cancelado','Rechazado'].includes(j.estado)),c=$('hClient').value.toLowerCase(),d=$('hDate').value,st=$('hStatus').value;if(c)a=a.filter(j=>j.cliente.toLowerCase().includes(c));if(d)a=a.filter(j=>j.fecha===d);if(st)a=a.filter(j=>j.estado===st);$('historyList').innerHTML=a.sort((x,y)=>y.fecha.localeCompare(x.fecha)).map(j=>`<div class="item"><b>${esc(j.cliente)}</b> · ${esc(j.fecha)} · ${esc(j.movimiento)} · ${money(j.importe)}<div class="muted">${esc(j.estado)} · ${esc(j.destino)} · ${esc(j.motivo||j.observaciones)}</div></div>`).join('')||'<p class="muted">No hay trabajos cerrados con esos filtros.</p>';}
+['hClient','hDate','hStatus'].forEach(id=>$(id).addEventListener(id==='hClient'?'input':'change',renderHistory));
+function backup(){download('transporte-nicolas-respaldo.json',JSON.stringify({jobs,clients,expenses,maintenance},null,2),'application/json');}
+function exportCSV(){let cols=['fecha','movimiento','turno','cliente','destino','importe','entregado','pago','observaciones','estado','motivo'];let rows=[cols.join(';'),...jobs.map(j=>cols.map(k=>'"'+String(j[k]??'').replaceAll('"','""')+'"').join(';'))];download('transporte-nicolas-pedidos.csv','\ufeff'+rows.join('\n'),'text/csv;charset=utf-8');}
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$('restore').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.jobs))throw Error();if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){jobs=d.jobs;clients=d.clients||[];expenses=d.expenses||[];maintenance=d.maintenance||[];save();alert('Respaldo restaurado.');}}catch{alert('No se pudo leer el respaldo.');}e.target.value='';};
+function renderAll(){renderJobs();renderExpenses();renderMaintenance();renderStats();renderClients();renderHistory();}
 renderAll();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+</script></body></html>
