@@ -39,6 +39,19 @@ td .date{min-width:130px}td .amount{min-width:90px}.money-cell{white-space:nowra
 .empty{text-align:center;color:var(--muted);padding:15px}.danger{background:#fff0ef;color:var(--red);border:0;border-radius:7px;padding:7px}
 footer{text-align:center;color:#83909c;padding:18px;font-size:11px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Inicio estilo aplicación móvil */
+.home-intro{display:flex;align-items:center;gap:13px;padding:19px;background:linear-gradient(140deg,var(--navy),#1e5275);color:#fff;border:1px solid var(--gold)}
+.home-intro .logo{width:68px;height:68px;flex:0 0 68px}.home-intro .logo svg{width:58px;height:58px}
+.home-intro h1{color:#fff;font-size:21px;margin:0 0 4px}.home-intro p{color:#e6edf3;margin:0;font-size:13px}
+.app-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
+.app-shortcut{appearance:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:13px;min-height:116px;padding:15px 13px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--navy);text-align:left;box-shadow:0 3px 12px #102b4609;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.app-shortcut:active{transform:scale(.98)}.app-shortcut .shortcut-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#edf2f6;color:var(--navy);font-size:22px}
+.app-shortcut b{font-size:14px}.app-shortcut small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.app-shortcut.primary-shortcut{background:#f7f9fb;border-color:#d6c18f}.app-shortcut.primary-shortcut .shortcut-icon{background:#e9dfc9}
+.home-section-title{font-size:15px;color:var(--navy);font-weight:800;margin:18px 2px 9px}
+@media(min-width:700px){.app-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}.home-intro{padding:24px}.app-shortcut{min-height:130px}}
+
 </style></head>
 <body>
 <header><div class="head"><div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#d9bf84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46"/><path d="M13 67 34 39l13 15 17-24 24 37M15 73h70"/><path d="M42 73c8-8 11-14 8-21-2-4-5-7-7-10M51 73c-4-8-2-14 5-19"/></svg></div><div><div class="brand">TRANSPORTE NICOLAS</div><div class="sub">RETIROS · ENTREGAS · PEDIDOS · COMISIONES</div></div></div></header>
@@ -47,8 +60,17 @@ footer{text-align:center;color:#83909c;padding:18px;font-size:11px}
 <button class="active" data-view="inicio">Inicio</button><button data-view="pedidos">Pedidos</button><button data-view="admin">Administración</button><button data-view="clientes">Clientes</button><button data-view="historial">Historial</button><button data-view="respaldo">Respaldo</button>
 </nav>
 <section id="inicio" class="view">
-<div class="panel welcome"><div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#d9bf84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46"/><path d="M13 67 34 39l13 15 17-24 24 37M15 73h70"/><path d="M42 73c8-8 11-14 8-21-2-4-5-7-7-10M51 73c-4-8-2-14 5-19"/></svg></div><h1>Bienvenido a Transporte Nicolas</h1><p>Tu trabajo diario, organizado en un solo lugar.</p><button class="btn primary" onclick="show('pedidos')">Ir a los pedidos</button><div class="signature">UNA HERRAMIENTA DE AUTO GO</div></div>
-<div class="panel"><h2>Acceso rápido</h2><button class="btn primary" onclick="show('pedidos')">Abrir planilla de pedidos</button></div>
+<div class="panel home-intro"><div class="logo"><svg viewBox="0 0 100 100" fill="none" stroke="#d9bf84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46"/><path d="M13 67 34 39l13 15 17-24 24 37M15 73h70"/><path d="M42 73c8-8 11-14 8-21-2-4-5-7-7-10M51 73c-4-8-2-14 5-19"/></svg></div><div><h1>Transporte Nicolas</h1><p>Tu trabajo diario, organizado en un solo lugar.</p><div class="signature">UNA HERRAMIENTA DE AUTO GO</div></div></div>
+<div class="home-section-title">Accesos directos</div>
+<div class="app-shortcuts">
+<button class="app-shortcut primary-shortcut" onclick="show('pedidos')"><span class="shortcut-icon">📦</span><span><b>Pedidos</b><small>Cargar y consultar trabajos</small></span></button>
+<button class="app-shortcut" onclick="show('clientes')"><span class="shortcut-icon">👥</span><span><b>Clientes</b><small>Listado y actividad</small></span></button>
+<button class="app-shortcut" onclick="show('admin')"><span class="shortcut-icon">📊</span><span><b>Estadísticas</b><small>Ingresos, gastos y resultados</small></span></button>
+<button class="app-shortcut" onclick="show('admin')"><span class="shortcut-icon">💰</span><span><b>Administración</b><small>Gastos y movimientos diarios</small></span></button>
+<button class="app-shortcut" onclick="openAdminPart('maintenanceSection')"><span class="shortcut-icon">🔧</span><span><b>Gastos del auto</b><small>Mantenimiento y reparaciones</small></span></button>
+<button class="app-shortcut" onclick="show('historial')"><span class="shortcut-icon">🗂️</span><span><b>Historial</b><small>Trabajos finalizados</small></span></button>
+<button class="app-shortcut" onclick="show('respaldo')"><span class="shortcut-icon">💾</span><span><b>Respaldos</b><small>Guardar o restaurar datos</small></span></button>
+</div>
 </section>
 <section id="pedidos" class="view hidden">
 <div class="panel"><h1>Planilla de pedidos</h1><p class="muted">Editá cada dato directamente en la fila. Los cambios se guardan automáticamente.</p>
@@ -59,10 +81,10 @@ footer{text-align:center;color:#83909c;padding:18px;font-size:11px}
 <div class="panel"><h1>Administración</h1><h2>Gastos diarios</h2><p class="muted">Los gastos se descuentan del dinero efectivamente cobrado para calcular la ganancia del día.</p>
 <div class="grid"><div><label>Fecha</label><input type="date" id="gDate"></div><div><label>Concepto</label><select id="gType"><option>Combustible</option><option>Aceite / consumibles</option><option>Viáticos</option><option>Otros</option></select></div><div><label>Descripción</label><input id="gDesc" placeholder="Detalle"></div><div><label>Importe</label><input type="number" id="gAmount" min="0" step="0.01"></div></div><div class="toolbar"><button class="btn primary" onclick="addExpense()">Guardar gasto</button></div><div id="expenseList"></div><div id="gainCards" class="cards"></div>
 </div>
-<div class="panel"><h2>Mantenimiento del auto</h2><p class="muted">Se registra aparte y no se descuenta de la ganancia diaria.</p>
+<div class="panel" id="maintenanceSection"><h2>Mantenimiento del auto</h2><p class="muted">Se registra aparte y no se descuenta de la ganancia diaria.</p>
 <div class="grid"><div><label>Fecha</label><input type="date" id="mDate"></div><div><label>Concepto</label><select id="mType"><option>Aceite y filtros</option><option>Neumáticos</option><option>Frenos</option><option>Batería</option><option>Repuestos</option><option>Reparaciones</option><option>Service general</option><option>Otros</option></select></div><div><label>Descripción</label><input id="mDesc"></div><div><label>Importe</label><input type="number" id="mAmount" min="0" step="0.01"></div></div><div class="toolbar"><button class="btn primary" onclick="addMaintenance()">Guardar mantenimiento</button></div><div id="maintenanceList"></div>
 </div>
-<div class="panel"><h2>Estadísticas y análisis</h2><div class="toolbar"><div><label>Período</label><select id="period"><option value="day">Día</option><option value="week">Semana</option><option value="month">Mes</option></select></div><div><label>Fecha de referencia</label><input type="date" id="periodDate"></div><button class="btn" onclick="renderStats()">Actualizar</button></div><div id="statsCards" class="cards"></div><div class="panel" style="box-shadow:none;margin-top:14px"><h3>Movimiento del mes por semana</h3><p class="muted">Comparación de ingresos cobrados, gastos diarios y ganancia.</p><div id="weeklyChart"></div></div><div id="statsDetail"></div></div>
+<div class="panel" id="statsSection"><h2>Estadísticas y análisis</h2><div class="toolbar"><div><label>Período</label><select id="period"><option value="day">Día</option><option value="week">Semana</option><option value="month">Mes</option></select></div><div><label>Fecha de referencia</label><input type="date" id="periodDate"></div><button class="btn" onclick="renderStats()">Actualizar</button></div><div id="statsCards" class="cards"></div><div class="panel" style="box-shadow:none;margin-top:14px"><h3>Movimiento del mes por semana</h3><p class="muted">Comparación de ingresos cobrados, gastos diarios y ganancia.</p><div id="weeklyChart"></div></div><div id="statsDetail"></div></div>
 </section>
 <section id="clientes" class="view hidden"><div class="panel"><h1>Clientes</h1><p class="muted">Los nombres se guardan al cargar pedidos y se reutilizan para evitar duplicados.</p><div id="clientList"></div></div></section>
 <section id="historial" class="view hidden"><div class="panel"><h1>Historial</h1><div class="toolbar"><div><label>Cliente</label><input id="hClient" placeholder="Buscar cliente"></div><div><label>Fecha</label><input id="hDate" type="date"></div><div><label>Estado</label><select id="hStatus"><option value="">Todos</option><option>Retirado</option><option>Entregado</option><option>Completado</option><option>Cancelado</option><option>Rechazado</option></select></div></div><div id="historyList"></div></div></section>
@@ -81,6 +103,7 @@ let maintenance=Array.isArray(extra.maintenance)?extra.maintenance:(Array.isArra
 jobs=jobs.map(j=>{let old=j.tipo||'';let movement=j.movimiento||j.tipoMovimiento||(['Retiro','Entrega'].includes(old)?old:'Pedido');return {...j,id:j.id||String(Date.now()+Math.random()),fecha:j.fecha||today(),movimiento:movement,tipo:(['Retiro','Entrega'].includes(old)?(j.clase||'Otro'):old)||'Otro',turno:j.turno||'',cliente:j.cliente||'',destino:j.destino||'',importe:Number(j.importe||0),hecho:j.hecho??!!j.entregado,entregado:j.entregaConfirmada??(['Entregado','Completado'].includes(j.estado)),pago:j.pago??(['Pagado','Cobrado'].includes(j.cobro)),observaciones:j.observaciones||j.detalle||'',estado:j.estado||'Pendiente',motivo:j.motivo||'',fechaCobro:j.fechaCobro||((['Pagado','Cobrado'].includes(j.cobro))?(j.fecha||today()):'')};});
 function save(){localStorage.setItem('tn_jobs_v1',JSON.stringify(jobs));localStorage.setItem('tn_extra_v2',JSON.stringify({clients,expenses,maintenance}));renderAll();}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='pedidos')renderJobs();if(id==='admin'){renderExpenses();renderMaintenance();renderStats()}if(id==='clientes')renderClients();if(id==='historial')renderHistory();}
+function openAdminPart(part){show('admin');setTimeout(()=>document.getElementById(part)?.scrollIntoView({behavior:'smooth',block:'start'}),80);}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
 const closed=j=>['Completado','Cancelado','Rechazado'].includes(j.estado)||(j.movimiento==='Retiro'&&j.estado==='Retirado');
 function addClient(n){n=n.trim();if(n&&!clients.some(x=>x.toLowerCase()===n.toLowerCase()))clients.push(n);}
